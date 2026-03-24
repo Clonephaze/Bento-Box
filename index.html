@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <title>Frontend Mentor | Bento grid</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Theme Switcher -->
+  <div class="theme-switcher" role="radiogroup" aria-label="Color theme">
+    <span class="theme-switcher__label">Theme</span>
+    <button class="theme-swatch theme-swatch--light active" data-theme="light" role="radio" aria-checked="true" aria-label="Light theme"></button>
+    <button class="theme-swatch theme-swatch--dark" data-theme="dark" role="radio" aria-checked="false" aria-label="Dark theme"></button>
+    <button class="theme-swatch theme-swatch--sunset" data-theme="sunset" role="radio" aria-checked="false" aria-label="Sunset theme"></button>
+    <button class="theme-swatch theme-swatch--ocean" data-theme="ocean" role="radio" aria-checked="false" aria-label="Ocean theme"></button>
+    <button class="theme-swatch theme-swatch--forest" data-theme="forest" role="radio" aria-checked="false" aria-label="Forest theme"></button>
+  </div>
+
+  <!-- Bento Grid -->
+  <main class="bento-grid">
+
+    <!-- Left column: independent stack -->
+    <div class="bento-left">
+      <!-- Card 1: Create & Schedule -->
+      <article class="card card--create" style="--i: 0">
+        <h2 class="card__title">Create and schedule content <em>quicker.</em></h2>
+        <img src="./assets/images/illustration-create-post.webp" alt="Create Post button with cursor" class="card__img" loading="lazy">
+      </article>
+
+      <!-- Card 4: AI Content -->
+      <article class="card card--ai" style="--i: 3">
+        <h2 class="card__title">Write your content using AI.</h2>
+        <img src="./assets/images/illustration-ai-content.webp" alt="AI chat interface generating content tips" class="card__img" loading="lazy">
+      </article>
+    </div>
+
+    <!-- Right section: 3-col grid -->
+    <div class="bento-right">
+
+      <!-- Card 2: Hero -->
+      <article class="card card--hero" style="--i: 1">
+        <h1 class="card__title">Social Media <em>10x</em> Faster with AI</h1>
+        <img src="./assets/images/illustration-five-stars.webp" alt="Five star rating" class="card__img card__stars">
+        <p class="card__text">Over 4,000 5-star reviews</p>
+      </article>
+
+      <!-- Card 3: Schedule to Social -->
+      <article class="card card--schedule" style="--i: 2">
+        <h2 class="card__title">Schedule to social media.</h2>
+        <img src="./assets/images/illustration-schedule-posts.webp" alt="Analytics chart showing best time to post" class="card__img" loading="lazy">
+        <p class="card__text">Optimize post timings to publish content at the perfect time for your audience.</p>
+      </article>
+
+      <!-- Card 5: Multiple Platforms -->
+      <article class="card card--platforms" style="--i: 4">
+        <img src="./assets/images/illustration-multiple-platforms.webp" alt="Instagram and X social media accounts" class="card__img" loading="lazy">
+        <h2 class="card__title">Manage multiple accounts and platforms.</h2>
+      </article>
+
+      <!-- Card 6: Consistent Schedule -->
+      <article class="card card--consistent" style="--i: 5">
+        <h2 class="card__title">Maintain a consistent posting schedule.</h2>
+        <img src="./assets/images/illustration-consistent-schedule.webp" alt="Calendar showing weekly scheduled posts" class="card__img" loading="lazy">
+      </article>
+
+      <!-- Card 7: Growth Stats -->
+      <article class="card card--growth" style="--i: 6">
+        <p class="card__stat">&gt;<span class="count-up" data-target="56">0</span>%</p>
+        <p class="card__text">faster audience growth</p>
+        <img src="./assets/images/illustration-audience-growth.webp" alt="Team member avatars" class="card__img" loading="lazy">
+      </article>
+
+      <!-- Card 8: Grow Followers -->
+      <article class="card card--followers" style="--i: 7">
+        <img src="./assets/images/illustration-grow-followers.webp" alt="Follower growth chart showing 20,642 and 89,532 followers" class="card__img" loading="lazy">
+        <h2 class="card__title">Grow followers with non-stop content.</h2>
+      </article>
+
+    </div>
+
+  </main>
+
+  <footer class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank" rel="noopener">Frontend Mentor</a>.
+    Coded by <a href="https://www.clonecore.net/" target="_blank" rel="noopener">Clonephaze</a>.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,779 @@
+/* ========================================
+   FONTS
+   ======================================== */
+@font-face {
+  font-family: 'DM Sans';
+  src: url('./assets/fonts/static/DMSans-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'DM Sans';
+  src: url('./assets/fonts/static/DMSans-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'DM Sans';
+  src: url('./assets/fonts/static/DMSans-MediumItalic.ttf') format('truetype');
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ========================================
+   CSS CUSTOM PROPERTIES — LIGHT (DEFAULT)
+   ======================================== */
+:root {
+  --color-page-bg: hsl(0, 0%, 94%);
+  --color-primary: hsl(256, 67%, 59%);
+  --color-primary-light: hsl(254, 88%, 90%);
+  --color-secondary: hsl(39, 100%, 71%);
+  --color-secondary-light: hsl(31, 66%, 93%);
+  --color-surface: hsl(0, 0%, 100%);
+  --color-text: hsl(0, 0%, 7%);
+  --color-text-inverse: hsl(0, 0%, 100%);
+  --color-accent: hsl(39, 100%, 71%);
+
+  /* Switcher chrome */
+  --switcher-bg: rgba(255, 255, 255, 0.9);
+  --switcher-border: rgba(0, 0, 0, 0.08);
+  --switcher-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  --switcher-label: hsl(0, 0%, 40%);
+}
+
+/* ========================================
+   DARK THEME
+   ======================================== */
+[data-theme="dark"] {
+  --color-page-bg: hsl(240, 15%, 9%);
+  --color-primary: hsl(256, 55%, 48%);
+  --color-primary-light: hsl(254, 25%, 22%);
+  --color-secondary: hsl(39, 70%, 42%);
+  --color-secondary-light: hsl(31, 20%, 16%);
+  --color-surface: hsl(240, 10%, 15%);
+  --color-text: hsl(0, 0%, 92%);
+  --color-text-inverse: hsl(0, 0%, 95%);
+  --color-accent: hsl(39, 100%, 65%);
+  --switcher-bg: rgba(25, 25, 35, 0.92);
+  --switcher-border: rgba(255, 255, 255, 0.1);
+  --switcher-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+  --switcher-label: hsl(0, 0%, 60%);
+}
+
+/* ========================================
+   SUNSET THEME
+   ======================================== */
+[data-theme="sunset"] {
+  --color-page-bg: hsl(20, 40%, 93%);
+  --color-primary: hsl(350, 65%, 52%);
+  --color-primary-light: hsl(15, 60%, 88%);
+  --color-secondary: hsl(30, 90%, 62%);
+  --color-secondary-light: hsl(25, 55%, 91%);
+  --color-surface: hsl(0, 0%, 100%);
+  --color-text: hsl(350, 30%, 15%);
+  --color-text-inverse: hsl(0, 0%, 100%);
+  --color-accent: hsl(35, 100%, 62%);
+  --switcher-bg: rgba(255, 245, 240, 0.92);
+  --switcher-border: rgba(200, 100, 80, 0.12);
+  --switcher-shadow: 0 4px 20px rgba(200, 100, 80, 0.1);
+  --switcher-label: hsl(350, 20%, 45%);
+}
+
+/* ========================================
+   OCEAN THEME
+   ======================================== */
+[data-theme="ocean"] {
+  --color-page-bg: hsl(210, 30%, 10%);
+  --color-primary: hsl(190, 65%, 38%);
+  --color-primary-light: hsl(200, 30%, 20%);
+  --color-secondary: hsl(170, 55%, 42%);
+  --color-secondary-light: hsl(180, 20%, 16%);
+  --color-surface: hsl(210, 20%, 16%);
+  --color-text: hsl(200, 15%, 90%);
+  --color-text-inverse: hsl(200, 15%, 95%);
+  --color-accent: hsl(170, 75%, 55%);
+  --switcher-bg: rgba(15, 25, 35, 0.92);
+  --switcher-border: rgba(100, 200, 200, 0.12);
+  --switcher-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+  --switcher-label: hsl(200, 15%, 55%);
+}
+
+/* ========================================
+   FOREST THEME
+   ======================================== */
+[data-theme="forest"] {
+  --color-page-bg: hsl(60, 15%, 92%);
+  --color-primary: hsl(150, 35%, 33%);
+  --color-primary-light: hsl(140, 25%, 83%);
+  --color-secondary: hsl(38, 70%, 52%);
+  --color-secondary-light: hsl(45, 45%, 89%);
+  --color-surface: hsl(60, 10%, 98%);
+  --color-text: hsl(150, 20%, 10%);
+  --color-text-inverse: hsl(60, 20%, 95%);
+  --color-accent: hsl(38, 80%, 52%);
+  --switcher-bg: rgba(245, 245, 235, 0.92);
+  --switcher-border: rgba(80, 120, 80, 0.12);
+  --switcher-shadow: 0 4px 20px rgba(80, 120, 80, 0.1);
+  --switcher-label: hsl(150, 15%, 40%);
+}
+
+/* ========================================
+   RESET & BASE
+   ======================================== */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.4;
+  background-color: var(--color-page-bg);
+  color: var(--color-text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 1.5rem;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+img {
+  display: block;
+  height: auto;
+}
+
+h1, h2, h3, p {
+  overflow-wrap: break-word;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+a {
+  color: var(--color-primary);
+  transition: color 0.5s ease;
+}
+
+/* ========================================
+   THEME SWITCHER
+   ======================================== */
+.theme-switcher {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.85rem;
+  background: var(--switcher-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--switcher-border);
+  border-radius: 50px;
+  box-shadow: var(--switcher-shadow);
+  transition: background 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
+}
+
+.theme-switcher__label {
+  font-size: 0.65rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--switcher-label);
+  margin-right: 0.15rem;
+  transition: color 0.5s ease;
+  user-select: none;
+}
+
+.theme-swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2.5px solid transparent;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+              border-color 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.theme-swatch:hover {
+  transform: scale(1.25);
+}
+
+.theme-swatch:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 3px;
+}
+
+.theme-swatch.active {
+  border-color: var(--color-text);
+  box-shadow: 0 0 0 2px var(--color-page-bg), 0 0 0 4px var(--color-text);
+  transform: scale(1.1);
+}
+
+/* Fixed swatch fill colors */
+.theme-swatch--light   { background: linear-gradient(135deg, hsl(256, 67%, 59%), hsl(39, 100%, 71%)); }
+.theme-swatch--dark    { background: linear-gradient(135deg, hsl(240, 20%, 18%), hsl(256, 55%, 48%)); }
+.theme-swatch--sunset  { background: linear-gradient(135deg, hsl(350, 65%, 52%), hsl(30, 90%, 62%)); }
+.theme-swatch--ocean   { background: linear-gradient(135deg, hsl(210, 40%, 20%), hsl(170, 65%, 50%)); }
+.theme-swatch--forest  { background: linear-gradient(135deg, hsl(150, 35%, 33%), hsl(38, 70%, 52%)); }
+
+/* ========================================
+   BENTO GRID LAYOUT
+   ======================================== */
+.bento-grid {
+  display: flex;
+  gap: 1.5rem;
+  max-width: 1120px;
+  width: 100%;
+  margin: 2rem auto;
+}
+
+/* Left column: independent flex stack */
+.bento-left {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  flex: 0 0 24%;
+  min-width: 200px;
+}
+
+/* Right section: 3-col grid */
+.bento-right {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto auto auto;
+  gap: 1.5rem;
+  flex: 1;
+}
+
+/* Right-side grid placement */
+.card--hero       { grid-column: 1 / 3; grid-row: 1; }
+.card--schedule   { grid-column: 3;     grid-row: 1 / 3; }
+.card--platforms  { grid-column: 1;     grid-row: 2; }
+.card--consistent { grid-column: 2;     grid-row: 2; }
+.card--growth     { grid-column: 1;     grid-row: 3; }
+.card--followers  { grid-column: 2 / 4; grid-row: 3; }
+
+/* ========================================
+   CARDS — BASE
+   ======================================== */
+.card {
+  border-radius: 10px;
+  padding: clamp(1.25rem, 2vw, 2rem);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: background-color 0.5s ease,
+              color 0.5s ease,
+              box-shadow 0.3s ease,
+              transform 0.3s ease;
+
+  /* Entrance — initial hidden state */
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.card--visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.6s ease,
+              transform 0.6s ease,
+              background-color 0.5s ease,
+              color 0.5s ease,
+              box-shadow 0.3s ease;
+}
+
+.card--visible:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+  transition: transform 0.3s ease,
+              box-shadow 0.3s ease,
+              background-color 0.5s ease,
+              color 0.5s ease;
+}
+
+.card__title {
+  font-weight: 500;
+  font-size: clamp(1.4rem, 2vw + 0.4rem, 1.85rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.card__text {
+  font-size: clamp(0.85rem, 0.9vw + 0.35rem, 1rem);
+  line-height: 1.5;
+}
+
+.card__img {
+  border-radius: 8px;
+  max-width: 100%;
+}
+
+/* ========================================
+   CARDS — INDIVIDUAL
+   ======================================== */
+
+/* --- Card 1: Create & Schedule --- */
+.card--create {
+  background-color: var(--color-secondary-light);
+  color: var(--color-text);
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0;
+  flex: 1;
+}
+
+.card--create .card__title {
+  font-size: clamp(1.5rem, 2.5vw + 0.25rem, 2.5rem);
+}
+
+.card--create .card__title em {
+  color: var(--color-primary);
+}
+
+.card--create .card__img {
+  width: 75%;
+  max-width: 260px;
+  align-self: center;
+  margin-bottom: auto;
+}
+
+/* --- Card 2: Hero --- */
+.card--hero {
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  padding: clamp(1.5rem, 3vw, 3rem) clamp(1.25rem, 2.5vw, 2.5rem);
+}
+
+.card--hero .card__title {
+  font-size: clamp(2rem, 3.5vw + 0.5rem, 3.25rem);
+  max-width: 520px;
+}
+
+.card--hero .card__title em {
+  color: var(--color-accent);
+}
+
+.card--hero .card__stars {
+  width: clamp(150px, 40%, 200px);
+  border-radius: 0;
+}
+
+.card--hero .card__text {
+  font-size: clamp(0.85rem, 1vw + 0.3rem, 1rem);
+  opacity: 0.9;
+}
+
+/* --- Card 3: Schedule to Social --- */
+.card--schedule {
+  background-color: var(--color-primary-light);
+  color: var(--color-text);
+  gap: 0.75rem;
+  justify-content: flex-start;
+}
+
+.card--schedule .card__title {
+  font-size: clamp(1.4rem, 2vw + 0.4rem, 1.85rem);
+}
+
+.card--schedule .card__img {
+  flex-shrink: 0;
+  width: 175%;
+  max-width: none;
+  margin-left: 0;
+  margin-right: calc(-1 * 30%);
+  border-radius: 12px;
+  padding: 0.35rem 0.5rem;
+  transition: background-color 0.5s ease;
+}
+
+.card--schedule .card__text {
+  font-size: clamp(0.78rem, 0.75vw + 0.3rem, 1rem);
+  font-weight: 500;
+}
+
+/* --- Card 4: AI Content --- */
+.card--ai {
+  background-color: var(--color-secondary);
+  color: var(--color-text);
+  gap: 1rem;
+  justify-content: center;
+  flex: 1;
+}
+
+.card--ai .card__title {
+  font-size: clamp(1.65rem, 2.5vw + 0.4rem, 2.25rem);
+}
+
+.card--ai .card__img {
+  flex-shrink: 0;
+  object-fit: cover;
+  width: 115%;
+  max-width: unset;
+  align-self: center;
+  margin-top: auto;
+  border-radius: 8px 8px 0 0;
+}
+
+/* --- Card 5: Multiple Platforms --- */
+.card--platforms {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  gap: 0.5rem;
+  justify-content: center;
+  padding-top: 0;
+}
+
+.card--platforms .card__img {
+  border-radius: 0;
+  max-width: none;
+  width: 130%;
+  margin-top: calc(-1 * clamp(1.25rem, 2vw, 2rem));
+  margin-right: calc(-1 * clamp(1.25rem, 2vw, 2rem));
+}
+
+.card--platforms .card__title {
+  font-size: clamp(1.2rem, 1.5vw + 0.4rem, 1.65rem);
+}
+
+/* --- Card 6: Consistent Schedule --- */
+.card--consistent {
+  background-color: var(--color-secondary);
+  color: var(--color-text);
+  gap: 0.25rem;
+  justify-content: space-between;
+  padding-bottom: 0;
+}
+
+.card--consistent .card__title {
+  font-size: clamp(1.2rem, 1.5vw + 0.4rem, 1.65rem);
+}
+
+.card--consistent .card__img {
+  border-radius: 10px 10px 0 0;
+  width: 125%;
+  align-self: center;
+  margin-top: auto;
+  transform: translateY(40%);
+  margin-top: -30%;
+}
+
+/* --- Card 7: Growth Stats --- */
+.card--growth {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  gap: 0.25rem;
+  justify-content: center;
+}
+
+.card__stat {
+  font-size: clamp(2.5rem, 4vw + 1rem, 4rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.card--growth .card__text {
+  font-size: clamp(0.85rem, 0.9vw + 0.3rem, 1rem);
+  margin-bottom: 0.25rem;
+}
+
+.card--growth .card__img {
+  max-width: 180px;
+  margin-top: 0.5rem;
+  border-radius: 0;
+}
+
+/* --- Card 8: Grow Followers --- */
+.card--followers {
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+  flex-direction: row;
+  align-items: center;
+  gap: 1rem;
+  padding-left: clamp(1rem, 1.5vw, 1.5rem);
+}
+
+.card--followers .card__img {
+  width: 45%;
+  min-width: 160px;
+  flex-shrink: 0;
+  background: transparent;
+  border-radius: 10px;
+  padding: 0;
+  margin: calc(-0.5 * clamp(1.25rem, 2vw, 2rem)) 0;
+}
+
+.card--followers .card__title {
+  font-size: clamp(1.5rem, 2.5vw + 0.25rem, 2.25rem);
+}
+
+/* ========================================
+   MICRO-ANIMATIONS
+   ======================================== */
+
+/* Star sparkle on hero */
+@keyframes sparkle {
+  0%, 100% { filter: brightness(1); }
+  50%      { filter: brightness(1.3) drop-shadow(0 0 8px rgba(255, 200, 50, 0.5)); }
+}
+
+.card--hero .card__stars {
+  animation: sparkle 2.5s ease-in-out infinite;
+  animation-delay: 1.2s;
+}
+
+/* Create Post button gentle pulse */
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.04); }
+}
+
+.card--create .card__img {
+  animation: pulse 3s ease-in-out infinite;
+  animation-delay: 0.6s;
+}
+
+/* Count-up glow when animating */
+.card__stat--animating {
+  color: var(--color-primary);
+  transition: color 0.3s ease;
+}
+
+/* ========================================
+   RESPONSIVE — TABLET
+   ======================================== */
+@media (min-width: 769px) and (max-width: 1060px) {
+  .bento-grid {
+    flex-direction: column;
+    max-width: 680px;
+  }
+
+  .bento-left {
+    flex-direction: row;
+    flex: none;
+  }
+
+  .bento-left .card {
+    flex: 1;
+  }
+
+  .bento-right {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: auto;
+  }
+
+  .card--hero       { grid-column: 1 / 3; grid-row: auto; }
+  .card--schedule   { grid-column: 1 / 3; grid-row: auto; }
+  .card--platforms  { grid-column: 1; grid-row: auto; }
+  .card--consistent { grid-column: 2; grid-row: auto; }
+  .card--growth     { grid-column: 1; grid-row: auto; }
+  .card--followers  { grid-column: 1 / 3; grid-row: auto; }
+}
+
+/* ========================================
+   RESPONSIVE — MOBILE
+   ======================================== */
+@media (max-width: 768px) {
+  body {
+    padding: 1rem 0.75rem;
+  }
+
+  .bento-grid {
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-top: 3.5rem;
+  }
+
+  .bento-left {
+    display: contents;
+  }
+
+  .bento-right {
+    display: contents;
+  }
+
+  /* Reset all grid placements */
+  .card--create,
+  .card--hero,
+  .card--schedule,
+  .card--ai,
+  .card--platforms,
+  .card--consistent,
+  .card--growth,
+  .card--followers {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  /* Mobile order per design */
+  .card--hero       { order: 1; }
+  .card--platforms   { order: 2; }
+  .card--consistent  { order: 3; }
+  .card--schedule    { order: 4; }
+  .card--followers   { order: 5; }
+  .card--growth      { order: 6; }
+  .card--create      { order: 7; }
+  .card--ai          { order: 8; }
+
+  /* Followers card stacks on mobile */
+  .card--followers {
+    flex-direction: column;
+    padding: clamp(1.25rem, 2vw, 2rem);
+    text-align: center;
+  }
+
+  .card--followers .card__img {
+    width: 70%;
+    max-width: 280px;
+    min-width: auto;
+    align-self: center;
+    margin: 0;
+  }
+
+  /* Schedule card: contain the overflow */
+  .card--schedule .card__img {
+    width: 100%;
+    max-width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  /* AI card: contain the overflow */
+  .card--ai .card__img {
+    width: 100%;
+    max-width: 100%;
+    align-self: center;
+    border-radius: 8px;
+  }
+
+  /* Platforms card: reset overflow and top bleed */
+  .card--platforms {
+    padding-top: clamp(1.25rem, 2vw, 2rem);
+  }
+
+  .card--platforms .card__img {
+    width: 70%;
+    max-width: 280px;
+    margin: 0;
+    align-self: center;
+  }
+
+  /* Consistent card: reset transform and overflow */
+  .card--consistent {
+    padding-bottom: clamp(1.25rem, 2vw, 2rem);
+  }
+
+  .card--consistent .card__img {
+    width: 80%;
+    max-width: 320px;
+    align-self: center;
+    transform: none;
+    margin-top: 0;
+    border-radius: 10px;
+  }
+
+  /* Create card: restore bottom padding */
+  .card--create {
+    padding-bottom: clamp(1.25rem, 2vw, 2rem);
+  }
+
+  .card--create .card__img {
+    width: 60%;
+    max-width: 220px;
+    margin-bottom: 0;
+  }
+
+  /* Growth card: center avatar row */
+  .card--growth {
+    align-items: center;
+    text-align: center;
+  }
+
+  .card--growth .card__img {
+    max-width: 160px;
+  }
+
+  /* Theme switcher compact */
+  .theme-switcher {
+    top: 0.75rem;
+    right: 0.75rem;
+    padding: 0.4rem 0.6rem;
+    gap: 0.35rem;
+  }
+
+  .theme-swatch {
+    width: 20px;
+    height: 20px;
+  }
+
+  .theme-switcher__label {
+    font-size: 0.55rem;
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY
+   ======================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .card {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ========================================
+   ATTRIBUTION
+   ======================================== */
+.attribution {
+  margin-top: 2rem;
+  font-size: 0.7rem;
+  text-align: center;
+  color: var(--switcher-label);
+  transition: color 0.5s ease;
+}
+
+.attribution a {
+  color: var(--color-primary);
+  transition: color 0.5s ease;
+}
