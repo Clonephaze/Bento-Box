@@ -491,6 +491,7 @@ a {
   font-weight: 500;
   line-height: 1;
   letter-spacing: -0.03em;
+  transition: color 0.3s ease;
 }
 
 .card--growth .card__text {
@@ -557,7 +558,8 @@ a {
 /* Count-up glow when animating */
 .card__stat--animating {
   color: var(--color-primary);
-  transition: color 0.3s ease;
+  transition: color 0.1s ease;
+
 }
 
 /* ========================================
